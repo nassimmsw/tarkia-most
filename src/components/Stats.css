@@ -1,0 +1,106 @@
+.stats-section {
+    background: var(--yellow-pale);
+    padding: 52px 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 18px 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 16px 0 0 16px;
+}
+
+.stat-card.ig::before {
+    background: var(--pink);
+}
+
+.stat-card.tt::before {
+    background: var(--purple);
+}
+
+.stat-card.reach::before {
+    background: var(--mint-deep);
+}
+
+.stat-card.posts::before {
+    background: #f59e0b;
+}
+
+.stat-platform {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.stat-card.ig .stat-platform {
+    color: var(--pink);
+}
+
+.stat-card.tt .stat-platform {
+    color: var(--purple);
+}
+
+.stat-card.reach .stat-platform {
+    color: var(--mint-deep);
+}
+
+.stat-card.posts .stat-platform {
+    color: #f59e0b;
+}
+
+.stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.stat-card.ig .stat-num {
+    color: var(--pink);
+}
+
+.stat-card.tt .stat-num {
+    color: var(--purple);
+}
+
+.stat-card.reach .stat-num {
+    color: var(--mint-deep);
+}
+
+.stat-card.posts .stat-num {
+    color: #f59e0b;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.stats-subtitle {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}

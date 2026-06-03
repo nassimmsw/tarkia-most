@@ -1,0 +1,22 @@
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--pink), var(--yellow), var(--mint), var(--purple), var(--pink));
+    background-size: 200%;
+    z-index: 1000;
+    transition: width 0.1s linear;
+    animation: grad-shift 3s linear infinite;
+}
+
+@keyframes grad-shift {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+}

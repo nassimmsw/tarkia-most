@@ -1,0 +1,40 @@
+.ticker {
+    height: 34px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-top: 1.5px solid;
+    border-bottom: 1.5px solid;
+}
+
+.ticker-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker-move 18s linear infinite;
+}
+
+.ticker-inner.reverse {
+    animation-direction: reverse;
+}
+
+.ticker-inner:hover {
+    animation-play-state: paused;
+}
+
+.ticker-txt {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    padding-right: 0;
+}
+
+@keyframes ticker-move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}

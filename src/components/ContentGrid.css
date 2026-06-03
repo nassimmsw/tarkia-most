@@ -1,0 +1,117 @@
+.content-section {
+    background: var(--pink-pale);
+    padding-top: 48px;
+}
+
+.content-header {
+    padding: 0 20px 16px;
+}
+
+.content-header .section-eyebrow {
+    color: var(--purple);
+}
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+}
+
+.tile {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.tile:active {
+    transform: scale(0.96);
+}
+
+.tile-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 12px;
+}
+
+.tile-label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--text-dark);
+    position: relative;
+    z-index: 1;
+    border-left: 3px solid currentColor;
+    padding-left: 8px;
+}
+
+.tile-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.tile-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+}
+
+.tile-0 {
+    background: var(--pink-light);
+}
+
+.tile-1 {
+    background: var(--mint);
+}
+
+.tile-2 {
+    background: var(--peach);
+}
+
+.tile-3 {
+    background: var(--purple-light);
+}
+
+.tile-4 {
+    background: var(--yellow);
+}
+
+.tile-5 {
+    background: var(--rose);
+}
+
+.tile-0 .tile-label {
+    color: #993556;
+}
+
+.tile-1 .tile-label {
+    color: var(--mint-deep);
+}
+
+.tile-2 .tile-label {
+    color: #993c1d;
+}
+
+.tile-3 .tile-label {
+    color: var(--purple);
+}
+
+.tile-4 .tile-label {
+    color: #854f0b;
+}
+
+.tile-5 .tile-label {
+    color: #6b1e38;
+}

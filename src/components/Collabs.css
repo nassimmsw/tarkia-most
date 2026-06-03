@@ -1,0 +1,113 @@
+.collabs-section {
+    background: var(--purple);
+    padding: 52px 20px;
+    position: relative;
+}
+
+.collabs-ghost {
+    position: absolute;
+    top: -40px;
+    right: -10px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 260px;
+    color: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+}
+
+.collabs-section .section-eyebrow {
+    color: var(--yellow);
+}
+
+.collabs-section .section-title {
+    color: #fff;
+}
+
+.collabs-section .section-title .accent {
+    color: var(--yellow);
+}
+
+.collab-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+}
+
+.collab-card:active {
+    background: rgba(255, 255, 255, 0.16);
+    transform: scale(0.97);
+}
+
+.collab-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.collab-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 3px;
+}
+
+.collab-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.cta-btn {
+    display: block;
+    width: 100%;
+    height: 60px;
+    background: var(--pink);
+    border: none;
+    border-radius: 14px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 28px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 24px rgba(255, 95, 173, 0.45);
+}
+
+.cta-btn:active {
+    transform: scale(0.96);
+}
+
+.ghost-btn {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    margin-top: 12px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.ghost-btn:active {
+    border-color: rgba(255, 255, 255, 0.5);
+}
