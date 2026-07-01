@@ -13,7 +13,7 @@
     padding: 18px;
     background:
         linear-gradient(145deg, rgba(26, 26, 26, 0.84), rgba(26, 26, 26, 0.28)),
-        url('/profilepic.jpg') center / cover;
+        var(--spotlight-image, url('/profilepic.jpg')) center / cover;
     color: var(--white);
     display: flex;
     flex-direction: column;
@@ -66,6 +66,12 @@
     font-size: 12px;
     padding: 10px 14px;
     border-radius: 6px;
+}
+
+.pins-loading {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-left: 6px;
 }
 
 .pin-grid {

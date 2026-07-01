@@ -1,5 +1,5 @@
 const INSTAGRAM_USERNAME = 'terkia_most';
-const TIKTOK_USERNAME = 'koukl3';
+const TIKTOK_USERNAME = 'terkia_mostefai';
 
 const VERIFIED_BASELINE_STATS = {
     instagram: 84.5,

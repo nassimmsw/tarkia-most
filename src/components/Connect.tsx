@@ -72,15 +72,15 @@ const Connect = () => {
 
                     <a
                         className="social-row reveal reveal-d2"
-                        href="https://www.tiktok.com/@koukl3"
+                        href="https://www.tiktok.com/@terkia_mostefai?is_from_webapp=1&sender_device=pc"
                         target="_blank"
                         rel="noopener"
-                        aria-label="TikTok @koukl3"
+                        aria-label="TikTok @terkia_mostefai"
                     >
                         <div className="social-dot" style={{ background: '#FFB800' }}></div>
                         <div className="social-info">
                             <span className="social-name">{t.connect.tiktok}</span>
-                            <span className="social-handle">@koukl3</span>
+                            <span className="social-handle">@terkia_mostefai</span>
                         </div>
                         <span className="social-arrow" aria-hidden="true">
                             →
