@@ -11,6 +11,14 @@ interface StatCardProps {
     delay: string;
 }
 
+interface StatsData {
+    instagram: number;
+    tiktok: number;
+    posts: number;
+    totalReach: number;
+    lastUpdated: string;
+}
+
 const StatCard = ({ platform, target, suffix, label, className, delay }: StatCardProps) => {
     const [count, setCount] = useState(0);
     const [hasAnimated, setHasAnimated] = useState(false);
@@ -50,11 +58,32 @@ const StatCard = ({ platform, target, suffix, label, className, delay }: StatCar
         return () => observer.disconnect();
     }, [target, hasAnimated, delay]);
 
+    // Re-animate when target changes
+    useEffect(() => {
+        if (hasAnimated && count !== target) {
+            const duration = 800;
+            const step = (target - count) / (duration / 16);
+            let current = count;
+
+            const animate = () => {
+                current = step > 0 ? Math.min(current + step, target) : Math.max(current + step, target);
+                setCount(Math.round(current));
+                if (Math.abs(current - target) > 0.5) {
+                    requestAnimationFrame(animate);
+                } else {
+                    setCount(target);
+                }
+            };
+
+            requestAnimationFrame(animate);
+        }
+    }, [target, hasAnimated, count]);
+
     return (
         <div ref={cardRef} className={`stat-card ${className} reveal ${delay}`}>
             <div className="stat-platform">{platform}</div>
             <div className="stat-num">
-                {count}
+                {count % 1 === 0 ? count : count.toFixed(1)}
                 {suffix}
             </div>
             <div className="stat-label">{label}</div>
@@ -64,6 +93,55 @@ const StatCard = ({ platform, target, suffix, label, className, delay }: StatCar
 
 const Stats = () => {
     const { t } = useLanguage();
+    const [stats, setStats] = useState<StatsData>({
+        instagram: 84.5,
+        tiktok: 69.8,
+        posts: 207,
+        totalReach: 154.3,
+        lastUpdated: new Date().toISOString(),
+    });
+    const [isLoading, setIsLoading] = useState(false);
+
+    const fetchStats = async () => {
+        setIsLoading(true);
+        try {
+            const response = await fetch(`/api/stats?ts=${Date.now()}`, {
+                cache: 'no-store',
+            });
+
+            if (!response.ok) {
+                throw new Error(`Stats request failed with status ${response.status}`);
+            }
+
+            const nextStats = await response.json() as StatsData;
+            setStats(nextStats);
+        } catch (error) {
+            console.error('Failed to fetch stats:', error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchStats();
+
+        const interval = setInterval(fetchStats, 5 * 60 * 1000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const formatLastUpdated = () => {
+        const date = new Date(stats.lastUpdated);
+        const now = new Date();
+        const diffMs = now.getTime() - date.getTime();
+        const diffMins = Math.floor(diffMs / 60000);
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        const diffHours = Math.floor(diffMins / 60);
+        if (diffHours < 24) return `${diffHours}h ago`;
+        return date.toLocaleDateString();
+    };
 
     return (
         <section className="stats-section" role="region" aria-label="Live stats">
@@ -74,13 +152,17 @@ const Stats = () => {
                     <br />
                     <span className="accent">{t.stats.titleAccent}</span>
                 </div>
-                <div className="stats-subtitle">{t.stats.subtitle}</div>
+                <div className="stats-subtitle">
+                    {t.stats.subtitle}
+                    {isLoading && <span className="stats-loading"> ⟳</span>}
+                    {!isLoading && <span className="stats-updated"> • {formatLastUpdated()}</span>}
+                </div>
             </div>
 
             <div className="stats-grid">
                 <StatCard
                     platform={t.stats.instagram}
-                    target={42}
+                    target={stats.instagram}
                     suffix="K"
                     label={t.stats.followers}
                     className="ig"
@@ -88,7 +170,7 @@ const Stats = () => {
                 />
                 <StatCard
                     platform={t.stats.tiktok}
-                    target={18}
+                    target={stats.tiktok}
                     suffix="K"
                     label={t.stats.followers}
                     className="tt"
@@ -96,7 +178,7 @@ const Stats = () => {
                 />
                 <StatCard
                     platform={t.stats.posts}
-                    target={380}
+                    target={stats.posts}
                     suffix=""
                     label={t.stats.published}
                     className="posts"
@@ -104,7 +186,7 @@ const Stats = () => {
                 />
                 <StatCard
                     platform={t.stats.totalReach}
-                    target={60}
+                    target={stats.totalReach}
                     suffix="K"
                     label={t.stats.combined}
                     className="reach"

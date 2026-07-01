@@ -6,6 +6,7 @@ import Ticker from './components/Ticker';
 import Stats from './components/Stats';
 import About from './components/About';
 import ContentGrid from './components/ContentGrid';
+import FeaturedPins from './components/FeaturedPins';
 import Collabs from './components/Collabs';
 import Connect from './components/Connect';
 import BottomSheet from './components/BottomSheet';
@@ -65,6 +66,7 @@ function AppContent() {
       <Ticker type="ticker2" />
       <About />
       <ContentGrid openSheet={openSheet} />
+      <FeaturedPins />
       <Ticker type="ticker3" reverse />
       <Collabs />
       <Connect />

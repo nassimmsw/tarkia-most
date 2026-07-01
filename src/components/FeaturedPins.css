@@ -1,0 +1,194 @@
+.featured-pins {
+    background: var(--cream);
+    padding: 50px 16px 54px;
+}
+
+.pins-heading {
+    padding: 0 4px 14px;
+}
+
+.pin-spotlight {
+    min-height: 250px;
+    border-radius: 8px;
+    padding: 18px;
+    background:
+        linear-gradient(145deg, rgba(26, 26, 26, 0.84), rgba(26, 26, 26, 0.28)),
+        url('/profilepic.jpg') center / cover;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.pin-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.spotlight-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 320px;
+}
+
+.spotlight-kicker {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 10px;
+}
+
+.spotlight-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    line-height: 1.02;
+    font-style: italic;
+    letter-spacing: 0;
+}
+
+.spotlight-link {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    color: var(--text-dark);
+    background: var(--yellow);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.pin-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.pin-card {
+    min-height: 142px;
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 10px;
+    color: var(--text-dark);
+    text-decoration: none;
+    background: var(--white);
+}
+
+.pin-card:active {
+    transform: scale(0.98);
+}
+
+.pin-card.dark {
+    background: #1a1a1a;
+    color: var(--white);
+    border-color: #1a1a1a;
+}
+
+.pin-card.mint {
+    background: var(--mint);
+    border-color: rgba(15, 110, 86, 0.25);
+}
+
+.pin-card.yellow {
+    background: var(--yellow-pale);
+    border-color: rgba(133, 79, 11, 0.25);
+}
+
+.pin-media {
+    position: relative;
+    min-height: 122px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--pink-light);
+}
+
+.pin-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pin-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.42), transparent 60%);
+}
+
+.pin-play {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 1;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pin-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.pin-meta span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pink);
+}
+
+.pin-card.dark .pin-meta span {
+    color: var(--yellow);
+}
+
+.pin-copy h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin-bottom: 7px;
+}
+
+.pin-copy p {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-mid);
+}
+
+.pin-card.dark .pin-copy p {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+@media (min-width: 390px) {
+    .pin-card {
+        grid-template-columns: 118px 1fr;
+    }
+}
