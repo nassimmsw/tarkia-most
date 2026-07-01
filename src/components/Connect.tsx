@@ -89,13 +89,13 @@ const Connect = () => {
 
                     <a
                         className="social-row reveal reveal-d3"
-                        href="mailto:contact@terkia.co"
-                        aria-label="Email contact@terkia.co"
+                        href="mailto:mostefaiterkia@gmail.com"
+                        aria-label="Email mostefaiterkia@gmail.com"
                     >
                         <div className="social-dot" style={{ background: 'var(--purple)' }}></div>
                         <div className="social-info">
                             <span className="social-name">{t.connect.email}</span>
-                            <span className="social-handle">contact@terkia.co</span>
+                            <span className="social-handle">mostefaiterkia@gmail.com</span>
                         </div>
                         <span className="social-arrow" aria-hidden="true">
                             →

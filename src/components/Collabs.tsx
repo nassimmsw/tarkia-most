@@ -38,7 +38,7 @@ const Collabs = () => {
     }, []);
 
     const handleBookCollab = () => {
-        window.location.href = 'mailto:contact@terkia.co';
+        window.location.href = 'mailto:mostefaiterkia@gmail.com';
     };
 
     return (

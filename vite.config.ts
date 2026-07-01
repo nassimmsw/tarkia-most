@@ -10,7 +10,6 @@ export default defineConfig({
       configureServer(server) {
         const apiRoutes = {
           '/api/stats': () => import('./api/stats.ts'),
-          '/api/videos': () => import('./api/videos.ts'),
         };
 
         server.middlewares.use(async (req, res, next) => {
